@@ -1,1 +1,8 @@
-400 error
+{% extends "_layouts/base.html" %}
+
+{% block page_title %}Bad request{% endblock %}
+
+{% block page_content %}
+    <h1>Bad request</h1>
+    <p>We couldn’t process that request. <a href="{% url 'home' %}">Return to the homepage</a>.</p>
+{% endblock %}

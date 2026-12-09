@@ -1,8 +1,10 @@
-from django.conf.urls import patterns, url
+from django.urls import path
 
-from . import views
+from .views import PostDetailView, PostListView
 
-urlpatterns = patterns('',
-    url(r"^$", views.PostListView.as_view(), name="list"),
-    url(r"^(?P<slug>[\w-]+)/$", views.PostDetailView.as_view(), name="detail"),
-)
+app_name = "whitepaper"
+
+urlpatterns = [
+    path("", PostListView.as_view(), name="list"),
+    path("<slug:slug>/", PostDetailView.as_view(), name="detail"),
+]

@@ -1,11 +1,8 @@
-
-
 {% extends "_layouts/base.html" %}
-{% load url from future %}
 
 {% block page_content %}
-<div class="row-fluid">
-	<h1> Principal systems webpage</h1>
-    <a href="{% url 'whitepaper:list' %}" class="btn">Welcome to PSL best practice Documentation</a>
-</div>
+    <p class="eyebrow">Principal Systems</p>
+    <h1>Practical guidance from Principal Systems</h1>
+    <p class="intro">Explore our white papers on best practices.</p>
+    <a class="button" href="{% url 'whitepaper:list' %}">Browse white papers</a>
 {% endblock %}

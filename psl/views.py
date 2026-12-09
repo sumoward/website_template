@@ -1,11 +1,11 @@
-from django.views.generic import ListView, DetailView
+from django.views.generic import DetailView, ListView
 
 from .models import Post
 
 
-class PublishedPostsMixin(object):
+class PublishedPostsMixin:
     def get_queryset(self):
-        return self.model.objects.live()
+        return super().get_queryset().published()
 
 
 class PostListView(PublishedPostsMixin, ListView):
