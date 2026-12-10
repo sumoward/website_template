@@ -1,15 +1,17 @@
 {% extends "_layouts/base.html" %}
 
-{% block page_title %}White Papers | {% endblock %}
+{% block page_title %}White papers{% endblock %}
 
 {% block page_content %}
-<h2>White Papers</h2>
-
-<ul>
-    {% for post in post_list %}
-    <li><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></li>
-    {% empty %}
-    <li>Sorry, no White papers yet. Check back soon!</li>
-    {% endfor %}
-</ul>
+    <h1>White papers</h1>
+    <p class="intro">Best-practice documentation from Principal Systems.</p>
+    {% if post_list %}
+        <ul class="paper-list">
+            {% for post in post_list %}
+                <li><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-state">No white papers have been published yet.</p>
+    {% endif %}
 {% endblock %}
