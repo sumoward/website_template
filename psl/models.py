@@ -13,7 +13,7 @@ class Post(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, editable=False)
     updated_at = models.DateTimeField(auto_now=True, editable=False)
     title = models.CharField(max_length=255)
-    slug = models.SlugField(max_length=255, blank=True, default='')
+    slug = models.SlugField(max_length=255, blank=True, unique=True)
     content = models.TextField()
     published = models.BooleanField(default=True)
     author = models.ForeignKey(User, related_name="posts", on_delete=models.CASCADE)
@@ -25,10 +25,17 @@ class Post(models.Model):
     def __str__(self):
         return self.title
 
-    def save(self, *args, **kwargs):
+    def _set_slug(self):
         if not self.slug:
-            self.slug = slugify(self.title)
+            self.slug = slugify(self.title) or "post"
+
+    def clean(self):
+        super().clean()
+        self._set_slug()
+
+    def save(self, *args, **kwargs):
+        self._set_slug()
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):
-        return reverse("psl:detail", kwargs={"slug": self.slug})
+        return reverse("whitepaper:detail", kwargs={"slug": self.slug})

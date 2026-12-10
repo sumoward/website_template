@@ -1,0 +1,97 @@
+:root {
+    color-scheme: light;
+    --background: #f7f8fc;
+    --surface: #fff;
+    --ink: #142334;
+    --muted: #465970;
+    --accent: #174f9a;
+    --border: #cdd7e4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font: 1rem / 1.65 system-ui, sans-serif;
+}
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: .2rem solid var(--accent); outline-offset: .25rem; }
+
+.container {
+    width: min(100% - 2rem, 52rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem 1.5rem;
+    padding-block: 1rem;
+}
+
+.site-name { color: var(--ink); font-weight: 700; }
+main { padding-block: clamp(2rem, 7vw, 5rem); }
+
+h1 {
+    margin-block: 0 1rem;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.intro { color: var(--muted); font-size: 1.2rem; max-width: 55ch; }
+
+.button {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .65rem 1rem;
+    border-radius: .5rem;
+    background: var(--accent);
+    color: var(--surface);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.button:hover { text-decoration: underline; }
+.paper-list { padding: 0; list-style: none; }
+
+.paper-list a, .empty-state {
+    display: block;
+    margin-block: .75rem;
+    padding: .9rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    background: var(--surface);
+    overflow-wrap: anywhere;
+}
+
+.metadata, .empty-state { color: var(--muted); }
+.prose { max-width: 68ch; overflow-wrap: anywhere; }
+
+.skip-link {
+    position: absolute;
+    inset: .5rem auto auto .5rem;
+    padding: .5rem;
+    background: var(--surface);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }

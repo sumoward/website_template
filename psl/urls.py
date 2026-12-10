@@ -2,7 +2,7 @@ from django.urls import re_path
 
 from . import views
 
-app_name = "psl"
+app_name = "whitepaper"
 
 urlpatterns = [
     re_path(r"^$", views.PostListView.as_view(), name="list"),
