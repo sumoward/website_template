@@ -16,7 +16,7 @@ def repair_slugs(apps, schema_editor):
     max_length = posts.model._meta.get_field("slug").max_length
 
     def assign_slug(post, base):
-        candidate = base
+        candidate = base[:max_length]
         sequence = 0
         while posts.filter(slug=candidate).exists():
             sequence += 1
