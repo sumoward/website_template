@@ -1,1 +1,7 @@
-*.pycdit add
+*.pyc
+__pycache__/
+.env
+.venv/
+build/
+static/
+uploads/
