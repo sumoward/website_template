@@ -88,3 +88,14 @@ The old `south_migrationhistory` table is no longer used and can be dropped.
 The slug migration preserves unique URLs. For duplicates, it keeps the
 original URL on the newest published post (or newest draft if there are no
 published posts), assigns unique URLs to the other posts, and fills blank slugs.
+
+## Documentation
+
+- [Wiki seed pages](wiki/Home.md) in this repository (to be published to the GitHub wiki)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
